@@ -1,20 +1,14 @@
 // 阶段 4：界面逻辑
 import { Room, deviceName } from './room.js';
+import { peerOptions } from './signal.js';
 import { formatBytes, normalizeCode } from './protocol.js';
 
 const $ = s => document.querySelector(s);
 const params = new URLSearchParams(location.search);
 
-// 可选自定义信令服务器：?ps=host:port[&secure=0]，默认用 PeerJS 公共信令
-function peerOptions() {
-  const o = { debug: 0, config: { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun.cloudflare.com:3478' }] } };
-  const ps = params.get('ps');
-  if (ps) {
-    const [host, port] = ps.split(':');
-    Object.assign(o, { host, port: Number(port) || 443, path: params.get('path') || '/', secure: params.get('secure') !== '0' });
-  }
-  if (params.get('lan') === '1') o.config.iceServers = []; // 纯局域网模式：只用 host 候选
-  return o;
+let selfHosted = null;
+if (typeof window !== 'undefined' && !params.get('ps')) {
+  try { const r = await fetch('signal.json', { cache: 'no-store' }); if (r.ok) selfHosted = await r.json(); } catch {}
 }
 
 const me = deviceName(navigator.userAgent);
@@ -117,7 +111,7 @@ function wireEngine({ engine, info }) {
 }
 
 function makeRoom() {
-  const r = new Room({ PeerCtor: window.Peer, peerOptions: peerOptions(), me: { name: nick, icon: me.icon } });
+  const r = new Room({ PeerCtor: window.Peer, peerOptions: peerOptions(location.search, selfHosted, location), me: { name: nick, icon: me.icon } });
   r.on('connection', wireEngine);
   r.on('peers', renderPeers);
   return r;

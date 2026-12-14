@@ -1,0 +1,8 @@
+node_modules
+vendor
+.git
+.github
+e2e
+test
+_site
+*.log

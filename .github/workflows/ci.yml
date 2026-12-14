@@ -10,6 +10,7 @@ permissions:
   contents: read
   pages: write
   id-token: write
+  packages: write
 
 concurrency:
   group: pages-${{ github.ref }}
@@ -25,12 +26,39 @@ jobs:
           node-version: 22
       - run: npm install --no-audit --no-fund
       - run: npm run vendor
-      - name: 单元测试（协议 / 传输引擎 / 房间）
+      - name: 单元测试（协议 / 传输引擎 / 房间 / 信令服务器）
         run: npm test
       - name: 安装 Chromium
         run: npx playwright-core install --with-deps chromium
-      - name: 端到端测试（真实 WebRTC，两个浏览器互传）
+      - name: 端到端测试（公共/指定信令 + 自托管信令，真实 WebRTC 互传）
         run: npm run test:e2e
+
+  docker:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: 构建镜像
+        run: docker build -t lan-drop:ci .
+      - name: 镜像冒烟测试（healthz / signal.json / 首页 / 不泄露源码）
+        run: |
+          docker run -d --name ld -p 8080:8080 -e PEER_KEY=cikey lan-drop:ci
+          for i in $(seq 1 30); do curl -fs http://127.0.0.1:8080/healthz && break; sleep 1; done
+          curl -fs http://127.0.0.1:8080/healthz | grep -q '"ok":true'
+          curl -fs http://127.0.0.1:8080/signal.json | grep -q '"key":"cikey"'
+          curl -fs http://127.0.0.1:8080/ | grep -q 'LAN Drop'
+          curl -fs http://127.0.0.1:8080/vendor/peerjs.min.js > /dev/null
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/package.json)" = 404
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/peerjs/cikey/id)" = 200
+          docker logs ld
+      - name: 推送到 GHCR
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+          docker tag lan-drop:ci ghcr.io/caigq99/lan-drop:latest
+          docker tag lan-drop:ci ghcr.io/caigq99/lan-drop:${GITHUB_SHA::7}
+          docker push ghcr.io/caigq99/lan-drop:latest
+          docker push ghcr.io/caigq99/lan-drop:${GITHUB_SHA::7}
 
   deploy:
     needs: test
