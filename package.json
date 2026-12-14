@@ -1,0 +1,18 @@
+{
+  "name": "lan-drop",
+  "version": "1.0.0",
+  "description": "浏览器里的局域网文件快传：WebRTC 点对点直连，无需安装",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "test:e2e": "node e2e/run.mjs",
+    "vendor": "mkdir -p vendor && cp node_modules/peerjs/dist/peerjs.min.js node_modules/qrcode-generator/qrcode.js vendor/"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "peer": "^1.0.2",
+    "peerjs": "^1.5.5",
+    "playwright-core": "^1.49.1",
+    "qrcode-generator": "^1.5.2"
+  }
+}
