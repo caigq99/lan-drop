@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LAN Drop · 局域网快传</title>
+<meta name="description" content="打开网页即可在手机和电脑之间互传文件和文字，WebRTC 点对点直连，文件不经过服务器。">
+<meta name="theme-color" content="#4f46e5">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img src="icon.svg" alt="" width="28" height="28"> LAN Drop</div>
+  <div id="me" class="me"></div>
+</header>
+
+<main>
+  <!-- 首页：创建或加入 -->
+  <section id="home" class="view">
+    <h1>手机、电脑互传文件<br><span>打开网页就能用</span></h1>
+    <p class="sub">WebRTC 点对点直连 · 文件不经过服务器 · 无需安装</p>
+    <div class="cards">
+      <div class="card">
+        <h2>创建房间</h2>
+        <p>在这台设备上生成房间码，其他设备扫码或输入房间码加入。</p>
+        <button id="btn-host" class="primary">创建房间</button>
+      </div>
+      <div class="card">
+        <h2>加入房间</h2>
+        <form id="join-form">
+          <input id="join-code" placeholder="输入 6 位房间码" maxlength="7" autocomplete="off" autocapitalize="characters" inputmode="text">
+          <button class="primary" type="submit">加入</button>
+        </form>
+      </div>
+    </div>
+    <p id="home-error" class="error" role="alert"></p>
+  </section>
+
+  <!-- 房间页 -->
+  <section id="room" class="view" hidden>
+    <div class="room-head">
+      <div>
+        <div class="label">房间码</div>
+        <div id="room-code" class="code" title="点击复制邀请链接"></div>
+        <div id="status" class="status">等待连接…</div>
+      </div>
+      <div id="qr" class="qr" aria-label="扫码加入"></div>
+    </div>
+
+    <div class="peers" id="peers"></div>
+
+    <label id="drop" class="drop">
+      <input id="file-input" type="file" multiple hidden>
+      <div class="drop-inner">
+        <div class="big">＋</div>
+        <div>点击选择或拖拽文件到这里</div>
+        <small>可多选 · 支持粘贴（Ctrl/⌘+V）</small>
+      </div>
+    </label>
+
+    <form id="text-form" class="text-form">
+      <textarea id="text-input" rows="2" placeholder="发送文字或链接（Enter 发送，Shift+Enter 换行）"></textarea>
+      <button class="primary" type="submit">发送</button>
+    </form>
+
+    <h3>传输记录</h3>
+    <ul id="list" class="list"><li class="empty">还没有传输记录</li></ul>
+
+    <button id="btn-leave" class="ghost">离开房间</button>
+  </section>
+</main>
+
+<footer>文件经 WebRTC 端到端加密直连传输 · <a href="https://github.com/caigq99/lan-drop" target="_blank" rel="noopener">GitHub</a></footer>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="vendor/peerjs.min.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

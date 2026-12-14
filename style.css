@@ -1,0 +1,52 @@
+:root{--bg:#f6f7fb;--fg:#111827;--muted:#6b7280;--card:#fff;--line:#e5e7eb;--pri:#4f46e5;--pri2:#6366f1;--ok:#059669;--err:#dc2626}
+@media (prefers-color-scheme:dark){:root{--bg:#0b0d14;--fg:#e5e7eb;--muted:#9ca3af;--card:#151826;--line:#262a3b}}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--fg);min-height:100vh;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line)}
+.brand{display:flex;gap:8px;align-items:center;font-weight:700;font-size:17px}
+.me{color:var(--muted);font-size:13px}
+main{flex:1;width:100%;max-width:760px;margin:0 auto;padding:24px 18px}
+h1{font-size:30px;line-height:1.25;margin:16px 0 8px}h1 span{color:var(--pri)}
+.sub{color:var(--muted);margin:0 0 24px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card h2{margin:0 0 6px;font-size:18px}.card p{color:var(--muted);margin:0 0 16px;font-size:14px}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);padding:10px 16px;background:var(--card);color:var(--fg)}
+button.primary{background:var(--pri);border-color:var(--pri);color:#fff;font-weight:600}
+button.primary:hover{background:var(--pri2)}
+button.ghost{background:none;margin-top:24px;color:var(--muted)}
+button.small{padding:4px 10px;font-size:13px}
+#join-form{display:flex;gap:8px}
+input,textarea{font:inherit;flex:1;min-width:0;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+#join-code{letter-spacing:4px;text-transform:uppercase;font-weight:600}
+.error{color:var(--err);min-height:1.5em}
+.room-head{display:flex;justify-content:space-between;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.label{color:var(--muted);font-size:13px}
+.code{font-size:40px;font-weight:800;letter-spacing:6px;cursor:pointer;font-variant-numeric:tabular-nums}
+.status{font-size:13px;color:var(--muted)}.status.ok{color:var(--ok)}
+.qr{background:#fff;padding:8px;border-radius:12px;line-height:0}.qr img{width:120px;height:120px;image-rendering:pixelated}
+.peers{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.peer{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px}
+.peer::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:8px}
+.drop{display:block;border:2px dashed var(--line);border-radius:16px;padding:28px;text-align:center;cursor:pointer;transition:.15s;background:var(--card)}
+.drop.over,.drop:hover{border-color:var(--pri);background:color-mix(in srgb,var(--pri) 6%,var(--card))}
+.drop.disabled{opacity:.5;pointer-events:none}
+.big{font-size:36px;color:var(--pri);line-height:1}.drop small{color:var(--muted)}
+.text-form{display:flex;gap:8px;margin-top:12px}.text-form textarea{resize:vertical}
+h3{margin:28px 0 10px;font-size:15px;color:var(--muted)}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.list .empty{color:var(--muted);text-align:center;padding:16px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
+.item .ico{font-size:22px}
+.item .name{font-weight:600;word-break:break-all}
+.item .meta{color:var(--muted);font-size:12px}
+.item .txt{white-space:pre-wrap;word-break:break-word;font-weight:400}
+.bar{height:4px;background:var(--line);border-radius:4px;margin-top:6px;overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:var(--pri);transition:width .15s}
+.item.done .bar>i{background:var(--ok)}.item.fail .bar>i{background:var(--err)}
+.acts{display:flex;gap:6px}
+.preview{max-width:100%;max-height:200px;border-radius:8px;margin-top:8px;display:block}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+footer a{color:inherit}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+@media (max-width:520px){h1{font-size:24px}.code{font-size:30px;letter-spacing:4px}.qr img{width:96px;height:96px}}
